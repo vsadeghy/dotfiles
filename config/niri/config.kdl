@@ -1,6 +1,6 @@
 // https://niri-wm.github.io/niri/Configuration:-Introduction
 
-include "./display.kdl"
+// include "./display.kdl"
 include "./gestures.kdl"
 input {
 	keyboard {
