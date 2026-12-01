@@ -23,3 +23,5 @@ Status:children_add(function(self)
 	local link_to = self._current.hovered.link_to
 	return link_to and " -> " .. tostring(link_to) or ""
 end, 3300, Status.LEFT)
+
+require("sshfs"):setup()

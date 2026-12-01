@@ -22,8 +22,9 @@ prepend_keymap = [
   { on = [ "T", "t", ], run = 'plugin toggle-pane max-current', desc = "toggle zen" },
   { on = "C", run = "plugin ouch", desc = "Compress" },
   { on = [ "M", "m" ], run = 'plugin mount', desc = "mount Device" },
-  { on = [ "M", "p" ], run = 'plugin simple-mtpfs -- select-then-mount --jump', desc = "mount Phone" },
-  { on = [ "M", "r" ], run = "plugin simple-mtpfs -- remount-current-cwd-device", desc = "Remount Phone" },
-  { on = [ "M", "u" ], run = "plugin simple-mtpfs -- select-then-unmount", desc = "Unmount phone" },
+  { on = [ "M", "p", "m" ], run = 'plugin simple-mtpfs -- select-then-mount --jump', desc = "mount Phone" },
+  { on = [ "M", "p", "r" ], run = "plugin simple-mtpfs -- remount-current-cwd-device", desc = "Remount Phone" },
+  { on = [ "M", "p", "u" ], run = "plugin simple-mtpfs -- select-then-unmount", desc = "Unmount phone" },
+  { on = [ "M", "s" ], run = "plugin sshfs -- menu", desc = "Open SSHFS options" },
 
 ]

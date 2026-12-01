@@ -38,5 +38,10 @@ use = "boydaihungst/simple-mtpfs"
 rev = "e2a6f2f"
 hash = "5c2f068b10813be3ce75ce344ec48246"
 
+[[plugin.deps]]
+use = "uhs-robert/sshfs"
+rev = "24a3c46"
+hash = "3021508e0a3ad98d865fc3c3a6d1439f"
+
 [flavor]
 deps = []
