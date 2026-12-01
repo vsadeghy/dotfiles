@@ -79,7 +79,7 @@
 )
 
 (deftemplate crd (chord action)
-  $chord $action $ct first-release (qwerty)
+  $chord $action $ct first-release (qwerty gaming)
 )
 (deftemplate crdx (chord action except)
   $chord $action $ct first-release except
@@ -137,50 +137,34 @@
   (- ＋) (macro = S-.) ;; =>
 )
 
-(platform (linux)
-  (defalias
-    fafn M-f7
-    enfn M-f8
-  )
-)
-(platform (win winiov2 wintercept)
-  (defalias
-    fafn A-S-7
-    enfn A-S-8
-  )
-)
-
 (defalias
-  grp (tap-hold $tt $htl nop5 (multi (layer-switch graphite) @enfn))
-  qwr (tap-hold $tt $htl nop5 (multi (layer-switch qwerty) @enfn))
+  grp (tap-hold $tt $htl _ (layer-switch graphite))
+  qwr (tap-hold $tt $htl _ (layer-switch qwerty))
+  gg  (tap-hold $tt $htl _ (layer-switch gaming))
 
   →↑↓ (layer-switch navigation)
-
-  ;; fa @fafn
-  fa (multi (layer-switch farsi) @fafn)
-  en (multi (layer-switch base)  @enfn)
 )
 
 (deflayer navigation
-   q    @fa   ‹⌃    @en   @qwr   ◀◀    ↖     ▲     ↘     ▶▶
+   q     •    ‹⌃    @gg   @qwr   ◀◀    ↖     ▲     ↘     ▶▶
   @🔠   ‹⎇    ‹⌃    ‹❖    @grp   🔉    ◀     ▼     ▶     🔊
-   •     •     •    @→↑↓   •     ▶⏸    ⇞     o     ⇟     🔇
+   •    🔅    🔆    @→↑↓   •     ▶⏸    ⇞     o     ⇟     🔇
                     @🔢    @␣🔣   ␣   ‹⇧
 )
 
 (defalias
-  1  (tap-hold $tt $htl 1    f1)
-  2  (tap-hold $tt $htl 2    f2)
-  3  (tap-hold $tt $htl 3    f3)
-  4  (tap-hold $tt $htl 4    f4)
-  5  (tap-hold $tt $htl 5    f5)
-  6  (tap-hold $tt $htl 6    f6)
-  7  (tap-hold $tt $htl 7    f7)
-  8  (tap-hold $tt $htl 8    f8)
-  9  (tap-hold $tt $htl 9    f9)
-  br (tap-hold $tt $htl brk  f10)
-  pr (tap-hold $tt $htl prnt f11)
-  in (tap-hold $tt $htl ⎀    f12)
+  1  (tap-hold $tt $htl 1    (one-shot 1 f1))
+  2  (tap-hold $tt $htl 2    (one-shot 1 f2))
+  3  (tap-hold $tt $htl 3    (one-shot 1 f3))
+  4  (tap-hold $tt $htl 4    (one-shot 1 f4))
+  5  (tap-hold $tt $htl 5    (one-shot 1 f5))
+  6  (tap-hold $tt $htl 6    (one-shot 1 f6))
+  7  (tap-hold $tt $htl 7    (one-shot 1 f7))
+  8  (tap-hold $tt $htl 8    (one-shot 1 f8))
+  9  (tap-hold $tt $htl 9    (one-shot 1 f9))
+  br (tap-hold $tt $htl brk  (one-shot 1 f10))
+  pr (tap-hold $tt $htl prnt (one-shot 1 f11))
+  in (tap-hold $tt $htl ⎀    (one-shot 1 f12))
 )
 (deflayer numbers
    •    @∗     -    @＋    •    @in   @4    @5    @6     •
@@ -222,12 +206,13 @@
 )
 
 (defalias
-  lg  (tap-hold $tt $ht l ‹⎇)
-  dg  (tap-hold $tt $ht d ‹⌃)
-  wg  (tap-hold $tt $ht w ‹❖)
-  fg  (tap-hold $tt $ht f ❖›)
-  og  (tap-hold $tt $ht o ⌃›)
-  ug  (tap-hold $tt $ht u ⎇›)
+  lg (tap-hold $tt $ht l ‹⎇)
+  dg (tap-hold $tt $ht d ‹⌃)
+  wg (tap-hold $tt $ht w ‹❖)
+  fg (tap-hold $tt $ht f ❖›)
+  og (tap-hold $tt $ht o ⌃›)
+  ug (tap-hold $tt $ht u ⎇›)
+   ̲  (tap-hold $tt $htl _ @🔠)
 )
 (deflayer graphite
    b    @lg   @dg   @wg    z     ;    @fg   @og   @ug    j
@@ -236,62 +221,17 @@
                    @🔢     ␣    @↑↓   @⇧
 )
 
-(defalias
-  ا  h
-  ب  f
-  پ  m
-  ت  j
-  ث  e
-  ج  [
-  چ  ]
-  ح  p
-  خ  o
-  د  n
-  ذ  b
-  ر  v
-  ز  c
-  ژ  S-c
-  س  s
-  ش  a
-  ص  w
-  ض  q
-  ط  x
-  ظ  z
-  ع  u
-  غ  y
-  ف  t
-  ق  r
-  ک (chord ge ک)
-  گ  '
-  ل  g
-  م (chord ge م)
-  ن  k
-  و  ⸴
-  ه  i
-  ی  d
-  ،  S-7
-  .  (tap⬓↑  $tt $htp . @،)
-  ̲   (tap-hold $tt $htl _ @🔠)
-)
-(deflayer farsi
-  @ض    @ص    @ث    @ق    @ف    @غ    @ع    @ه    @خ    @ح
-  @ش    @س    @ی    @ب    @ل    @ا    @ت    @ن    @م    @ک
-  @ظ    @ط    @ز    @ر    @ذ    @د    @پ    @و    @.     /
-                   @🔢    @␣🔣  @↑↓   @⇧
-)
-(defchords ge 15
-  (م  )  l
-  (  ک) ︔
-  (م ک)  ' ;; گ
-  ;; (خ  )  l
-  ;; (  ح) ︔
-  ;; (خ ح)  [ ;; گ
-)
-
 (deflayer qwerty
-   _     _     _     _     _     _     _     _     _     _
+   _     _     _     _     _     _     _     _     _    @gg
    _     _     _     _     _     _     _     _     _     _
    _     _     _     _     _     _     _     _     _    @̲
+                     _     _     _     _
+)
+
+(deflayer gaming
+   _     _     _     _     _     _     _     _     _    @qwr
+   _     _     _     _     _     _     ▲     _     _     _
+   _     _     _     _     _     ◀     ▼     ▶     _     @̲
                      _     _     _     _
 )
 
