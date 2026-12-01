@@ -5,3 +5,4 @@ config/mpv/history.log
 config/zsh/.zcompdump
 fish_variables
 config/niri/display.kdl
+/config/btop/btop.conf
